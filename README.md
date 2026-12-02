@@ -1,6 +1,6 @@
 # CommonEventsEngine
 
-RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inventory/Gold ledger, and tick-driven command scripting framework for Unity 6. It brings RPG Maker's top-to-bottom indented event scripting workflow to Unity 6 with a deterministic state-machine runner, swappable uGUI presentation components, and a UI Toolkit Event Workbench with live step debugging.
+RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inventory/Gold ledger, and tick-driven command scripting framework for Unity. It brings RPG Maker's top-to-bottom indented event scripting workflow to Unity with a deterministic state-machine runner, swappable uGUI presentation components, and a UI Toolkit Event Workbench with live step debugging.
 
 ## Features
 

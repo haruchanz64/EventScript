@@ -133,7 +133,7 @@ namespace Haru.EventScript.Editor.UI
         /// <summary>
         /// Opens or focuses the Event Workbench window from the Unity top menu.
         /// </summary>
-        [MenuItem("Tools/Haru/Gameplay/EventScript/Event Workbench", false, 132)]
+        [MenuItem("Tools/EventScript/Event Workbench", false, 132)]
         public static void OpenWindow()
         {
             var win = GetWindow<CommonEventsWorkbenchWindow>("CommonEvents Workbench");

@@ -23,7 +23,7 @@ RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inve
   - `BuiltInScreenFader` (`IScreenTransitionHandler`) provides full-screen Fade Out/In, color Flash, and damped Camera Shake using unscaled time.
   - `BuiltInEventAudio` (`IEventAudioHandler`) manages SFX one-shots and looping BGM through auto-created or assigned `AudioSource` components.
 - **UI Toolkit Event Workbench and scene setup menus:**
-  - Open **Tools > Haru > Gameplay > EventScript > Event Workbench** for an indented command editor, structural block linter, live WorldState/Inventory inspector, step-by-step debugger with an inline dialogue sandbox, and signal/binding monitor.
+  - Open **Tools > EventScript > Event Workbench** for an indented command editor, structural block linter, live WorldState/Inventory inspector, step-by-step debugger with an inline dialogue sandbox, and signal/binding monitor.
   - Create scene rigs in one click under **GameObject > Haru.EventScript** (`Create Full CommonEvents Rig`, `Create Dialogue Box Canvas`, `Create Screen Fader Canvas`, `Create Common Event Trigger`).
 
 ## Requirements
@@ -60,7 +60,7 @@ Add the package path to `Packages/manifest.json`:
 1. Create a scene rig via **GameObject > EventScript > Create Full CommonEvents Rig**. This creates a `CommonEventsRig` GameObject with `CommonEventDirector`, `BuiltInDialogueBox`, `BuiltInScreenFader`, and `BuiltInEventAudio` pre-wired.
 2. *(Optional)* Create a starting state catalog via **Assets > Create > EventScript > World State Database** and assign it to `Initial Database` on `CommonEventDirector`.
 3. Create an event asset via **Assets > Create > EventScript > Common Event Asset**.
-4. In the Inspector, click **Open in Event Workbench** (or open **Tools > Haru > Gameplay > EventScript > Event Workbench**), then click **Seed Merchant Preset** to populate a complete Dialogue, Choices, Gold, Inventory, and Flash sequence.
+4. In the Inspector, click **Open in Event Workbench** (or open **Tools > EventScript > Event Workbench**), then click **Seed Merchant Preset** to populate a complete Dialogue, Choices, Gold, Inventory, and Flash sequence.
 5. Switch to the **3. Live Step Debugger** tab and click **Start Event** or **Step 1 Command** to run the encounter inside EditMode using the inline dialogue sandbox.
 6. To trigger the event in a scene, add `CommonEventTrigger` (or **GameObject > EventScript > Create Common Event Trigger**), assign the `CommonEventAsset`, and either enable `triggerOnColliderEnter`, enable `triggerOnStart`, or bind a uGUI `Button.onClick()` to `CommonEventTrigger.Trigger()`.
 7. Add `CommonEventSceneBinding` to scene objects (such as `"Player"`, `"BossDoor"`, or `"TownMarker"`) so `SetObjectActiveCommand`, `TeleportObjectCommand`, and `SpawnPrefabCommand` can reference them by key without asset-to-scene links.

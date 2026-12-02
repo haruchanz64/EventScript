@@ -42,7 +42,7 @@ namespace Haru.EventScript.Data
     /// <summary>
     /// Project-wide catalog of initial Global Switches, Variables, Starting Gold, and Starting Inventory Items.
     /// </summary>
-    [CreateAssetMenu(fileName = "WorldStateDatabase", menuName = "Haru/EventScript/World State Database", order = 101)]
+    [CreateAssetMenu(fileName = "WorldStateDatabase", menuName = "EventScript/World State Database", order = 101)]
     public class WorldStateDatabase : ScriptableObject
     {
         [Header("Initial Global Switches")]

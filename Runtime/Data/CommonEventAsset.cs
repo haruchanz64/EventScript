@@ -26,7 +26,7 @@ namespace Haru.EventScript.Data
     /// Reusable RPG Maker-style Common Event ScriptableObject containing trigger mode,
     /// activation conditions, and a flat <c>[SerializeReference]</c> command sequence with block indentation.
     /// </summary>
-    [CreateAssetMenu(fileName = "CommonEvent", menuName = "Haru/EventScript/Common Event Asset", order = 100)]
+    [CreateAssetMenu(fileName = "CommonEvent", menuName = "EventScript/Common Event Asset", order = 100)]
     public class CommonEventAsset : ScriptableObject
     {
         [Header("Identity & Trigger")]

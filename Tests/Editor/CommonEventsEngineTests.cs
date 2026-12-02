@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.Commands;
-using CommonEventsEngine.Core;
-using CommonEventsEngine.Data;
-using CommonEventsEngine.Engine;
-using CommonEventsEngine.State;
+using Haru.EventScript.Commands;
+using Haru.EventScript.Core;
+using Haru.EventScript.Data;
+using Haru.EventScript.Engine;
+using Haru.EventScript.State;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace CommonEventsEngine.Tests
+namespace Haru.EventScript.Tests
 {
     public sealed class CommonEventsEngineTests
     {

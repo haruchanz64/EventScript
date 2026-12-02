@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using CommonEventsEngine.Commands;
-using CommonEventsEngine.Components;
-using CommonEventsEngine.Core;
-using CommonEventsEngine.Data;
-using CommonEventsEngine.Engine;
-using CommonEventsEngine.State;
+using Haru.EventScript.Commands;
+using Haru.EventScript.Components;
+using Haru.EventScript.Core;
+using Haru.EventScript.Data;
+using Haru.EventScript.Engine;
+using Haru.EventScript.State;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace CommonEventsEngine.Editor.UI
+namespace Haru.EventScript.Editor.UI
 {
     /// <summary>
     /// UI Toolkit EditorWindow providing an indented RPG Maker-style command editor, live WorldState/Inventory inspector,
@@ -133,7 +133,7 @@ namespace CommonEventsEngine.Editor.UI
         /// <summary>
         /// Opens or focuses the Event Workbench window from the Unity top menu.
         /// </summary>
-        [MenuItem("Tools/HaruChanZ64/Gameplay/CommonEventsEngine/Event Workbench", false, 132)]
+        [MenuItem("Tools/Haru/Gameplay/EventScript/Event Workbench", false, 132)]
         public static void OpenWindow()
         {
             var win = GetWindow<CommonEventsWorkbenchWindow>("CommonEvents Workbench");
@@ -218,7 +218,7 @@ namespace CommonEventsEngine.Editor.UI
             root.AddToClassList("cee-root");
 
             var uss = AssetDatabase.LoadAssetAtPath<StyleSheet>(
-                "Packages/com.haruchanz64.common-events-engine/Editor/UI/CommonEventsWorkbenchStyles.uss");
+                "Packages/com.haruchanz64.eventscript/Editor/UI/CommonEventsWorkbenchStyles.uss");
             if (uss != null) root.styleSheets.Add(uss);
 
             // Header
@@ -230,7 +230,7 @@ namespace CommonEventsEngine.Editor.UI
             titleBox.style.flexShrink = 1;
             titleBox.style.minWidth = 180;
             titleBox.style.marginRight = 8;
-            var title = new Label("CommonEventsEngine — Event Workbench");
+            var title = new Label("Haru.EventScript — Event Workbench");
             title.AddToClassList("cee-title");
             var sub = new Label("RPG Maker-Style Indented Command Editor | Switches, Variables & Inventory | Live Step Debugger");
             sub.AddToClassList("cee-subtitle");
@@ -544,7 +544,7 @@ namespace CommonEventsEngine.Editor.UI
             utilRow.Add(MakeBtn("Copy Save JSON", "cee-btn--accent", () =>
             {
                 EditorGUIUtility.systemCopyBuffer = store.ExportJson(true);
-                Debug.Log("[CommonEventsEngine] WorldState JSON snapshot copied to clipboard.");
+                Debug.Log("[Haru.EventScript] WorldState JSON snapshot copied to clipboard.");
             }));
             utilRow.Add(MakeBtn("Clear State", "cee-btn--danger", () => { store.Clear(); RebuildBody(); }));
             headerCard.Add(utilRow);

@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.Core;
-using CommonEventsEngine.Data;
+using Haru.EventScript.Core;
+using Haru.EventScript.Data;
 using UnityEngine;
 
-namespace CommonEventsEngine.Commands
+namespace Haru.EventScript.Commands
 {
     /// <summary>
     /// Opens a conditional branch evaluated directly by <see cref="Engine.CommonEventRunner"/>.

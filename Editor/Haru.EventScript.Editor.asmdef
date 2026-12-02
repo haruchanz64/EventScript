@@ -1,8 +1,8 @@
 {
-    "name": "CommonEventsEngine.Editor",
-    "rootNamespace": "CommonEventsEngine.Editor",
+    "name": "Haru.EventScript.Editor",
+    "rootNamespace": "Haru.EventScript.Editor",
     "references": [
-        "CommonEventsEngine.Runtime",
+        "Haru.EventScript.Runtime",
         "UnityEngine.UI"
     ],
     "includePlatforms": [

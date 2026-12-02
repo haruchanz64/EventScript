@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
-using CommonEventsEngine.Core;
+using Haru.EventScript.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CommonEventsEngine.Presentation
+namespace Haru.EventScript.Presentation
 {
     /// <summary>
     /// Turnkey uGUI + Camera implementation of IScreenTransitionHandler providing

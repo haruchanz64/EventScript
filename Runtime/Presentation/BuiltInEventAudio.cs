@@ -1,7 +1,7 @@
-using CommonEventsEngine.Core;
+using Haru.EventScript.Core;
 using UnityEngine;
 
-namespace CommonEventsEngine.Presentation
+namespace Haru.EventScript.Presentation
 {
     /// <summary>
     /// Turnkey AudioSource implementation of IEventAudioHandler for SFX and looping BGM.

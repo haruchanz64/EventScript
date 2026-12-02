@@ -1,11 +1,11 @@
 {
-    "name": "CommonEventsEngine.Editor.Tests",
-    "rootNamespace": "CommonEventsEngine.Tests",
+    "name": "Haru.EventScript.Editor.Tests",
+    "rootNamespace": "Haru.EventScript.Tests",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "CommonEventsEngine.Runtime",
-        "CommonEventsEngine.Editor",
+        "Haru.EventScript.Runtime",
+        "Haru.EventScript.Editor",
         "UnityEngine.UI"
     ],
     "includePlatforms": [

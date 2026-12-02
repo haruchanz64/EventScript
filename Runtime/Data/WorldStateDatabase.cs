@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.Core;
-using CommonEventsEngine.State;
+using Haru.EventScript.Core;
+using Haru.EventScript.State;
 using UnityEngine;
 
-namespace CommonEventsEngine.Data
+namespace Haru.EventScript.Data
 {
     /// <summary>
     /// Initial Global Switch entry authored in a <see cref="WorldStateDatabase"/> asset.
@@ -42,7 +42,7 @@ namespace CommonEventsEngine.Data
     /// <summary>
     /// Project-wide catalog of initial Global Switches, Variables, Starting Gold, and Starting Inventory Items.
     /// </summary>
-    [CreateAssetMenu(fileName = "WorldStateDatabase", menuName = "CommonEventsEngine/World State Database", order = 101)]
+    [CreateAssetMenu(fileName = "WorldStateDatabase", menuName = "Haru/EventScript/World State Database", order = 101)]
     public class WorldStateDatabase : ScriptableObject
     {
         [Header("Initial Global Switches")]

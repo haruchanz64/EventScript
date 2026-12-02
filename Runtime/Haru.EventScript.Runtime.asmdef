@@ -1,6 +1,6 @@
 {
-    "name": "CommonEventsEngine.Runtime",
-    "rootNamespace": "CommonEventsEngine",
+    "name": "Haru.EventScript.Runtime",
+    "rootNamespace": "Haru.EventScript",
     "references": [
         "UnityEngine.UI"
     ],

@@ -1,8 +1,8 @@
 using System;
-using CommonEventsEngine.Core;
+using Haru.EventScript.Core;
 using UnityEngine;
 
-namespace CommonEventsEngine.Samples
+namespace Haru.EventScript.Samples
 {
     /// <summary>
     /// Example custom EventCommandBase that automatically appears under "RPG/Heal Party"

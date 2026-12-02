@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.Commands;
-using CommonEventsEngine.Core;
+using Haru.EventScript.Commands;
+using Haru.EventScript.Core;
 using UnityEngine;
 
-namespace CommonEventsEngine.Data
+namespace Haru.EventScript.Data
 {
     /// <summary>
     /// Describes a structural block error reported by <see cref="CommonEventAsset.ValidateStructure"/>.
@@ -26,7 +26,7 @@ namespace CommonEventsEngine.Data
     /// Reusable RPG Maker-style Common Event ScriptableObject containing trigger mode,
     /// activation conditions, and a flat <c>[SerializeReference]</c> command sequence with block indentation.
     /// </summary>
-    [CreateAssetMenu(fileName = "CommonEvent", menuName = "CommonEventsEngine/Common Event Asset", order = 100)]
+    [CreateAssetMenu(fileName = "CommonEvent", menuName = "Haru/EventScript/Common Event Asset", order = 100)]
     public class CommonEventAsset : ScriptableObject
     {
         [Header("Identity & Trigger")]

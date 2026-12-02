@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.Core;
-using CommonEventsEngine.Data;
-using CommonEventsEngine.Engine;
-using CommonEventsEngine.Presentation;
-using CommonEventsEngine.State;
+using Haru.EventScript.Core;
+using Haru.EventScript.Data;
+using Haru.EventScript.Engine;
+using Haru.EventScript.Presentation;
+using Haru.EventScript.State;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace CommonEventsEngine.Components
+namespace Haru.EventScript.Components
 {
     /// <summary>
     /// Serializable <see cref="UnityEvent{T0}"/> carrying a boolean payload (used for control-lock notifications).

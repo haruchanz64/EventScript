@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.State;
+using Haru.EventScript.State;
 using UnityEngine;
 
-namespace CommonEventsEngine.Core
+namespace Haru.EventScript.Core
 {
     /// <summary>
     /// Selects which state source an <see cref="EventCondition"/> inspects during evaluation.

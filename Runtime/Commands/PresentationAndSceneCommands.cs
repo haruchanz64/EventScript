@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.Core;
+using Haru.EventScript.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace CommonEventsEngine.Commands
+namespace Haru.EventScript.Commands
 {
     /// <summary>
     /// Playback action performed by <see cref="PlayAudioCommand"/>.

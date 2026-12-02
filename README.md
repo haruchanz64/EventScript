@@ -1,4 +1,4 @@
-# CommonEventsEngine
+# Haru.EventScript
 
 RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inventory/Gold ledger, and tick-driven command scripting framework for Unity. It brings RPG Maker's top-to-bottom indented event scripting workflow to Unity with a deterministic state-machine runner, swappable uGUI presentation components, and a UI Toolkit Event Workbench with live step debugging.
 
@@ -23,8 +23,8 @@ RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inve
   - `BuiltInScreenFader` (`IScreenTransitionHandler`) provides full-screen Fade Out/In, color Flash, and damped Camera Shake using unscaled time.
   - `BuiltInEventAudio` (`IEventAudioHandler`) manages SFX one-shots and looping BGM through auto-created or assigned `AudioSource` components.
 - **UI Toolkit Event Workbench and scene setup menus:**
-  - Open **Tools > HaruChanZ64 > Gameplay > CommonEventsEngine > Event Workbench** for an indented command editor, structural block linter, live WorldState/Inventory inspector, step-by-step debugger with an inline dialogue sandbox, and signal/binding monitor.
-  - Create scene rigs in one click under **GameObject > CommonEventsEngine** (`Create Full CommonEvents Rig`, `Create Dialogue Box Canvas`, `Create Screen Fader Canvas`, `Create Common Event Trigger`).
+  - Open **Tools > Haru > Gameplay > EventScript > Event Workbench** for an indented command editor, structural block linter, live WorldState/Inventory inspector, step-by-step debugger with an inline dialogue sandbox, and signal/binding monitor.
+  - Create scene rigs in one click under **GameObject > Haru.EventScript** (`Create Full CommonEvents Rig`, `Create Dialogue Box Canvas`, `Create Screen Fader Canvas`, `Create Common Event Trigger`).
 
 ## Requirements
 
@@ -40,7 +40,7 @@ RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inve
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/CommonEventsEngine.git
+https://github.com/haruchanz64/Haru.EventScript.git
 ```
 
 ### Local package
@@ -50,19 +50,19 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.common-events-engine": "file:../Plugins/CommonEventsEngine"
+    "com.haruchanz64.eventscript": "file:../Plugins/Haru.EventScript"
   }
 }
 ```
 
 ## Quick start
 
-1. Create a scene rig via **GameObject > CommonEventsEngine > Create Full CommonEvents Rig**. This creates a `CommonEventsRig` GameObject with `CommonEventDirector`, `BuiltInDialogueBox`, `BuiltInScreenFader`, and `BuiltInEventAudio` pre-wired.
-2. *(Optional)* Create a starting state catalog via **Assets > Create > CommonEventsEngine > World State Database** and assign it to `Initial Database` on `CommonEventDirector`.
-3. Create an event asset via **Assets > Create > CommonEventsEngine > Common Event Asset**.
-4. In the Inspector, click **Open in Event Workbench** (or open **Tools > HaruChanZ64 > Gameplay > CommonEventsEngine > Event Workbench**), then click **Seed Merchant Preset** to populate a complete Dialogue, Choices, Gold, Inventory, and Flash sequence.
+1. Create a scene rig via **GameObject > EventScript > Create Full CommonEvents Rig**. This creates a `CommonEventsRig` GameObject with `CommonEventDirector`, `BuiltInDialogueBox`, `BuiltInScreenFader`, and `BuiltInEventAudio` pre-wired.
+2. *(Optional)* Create a starting state catalog via **Assets > Create > EventScript > World State Database** and assign it to `Initial Database` on `CommonEventDirector`.
+3. Create an event asset via **Assets > Create > EventScript > Common Event Asset**.
+4. In the Inspector, click **Open in Event Workbench** (or open **Tools > Haru > Gameplay > EventScript > Event Workbench**), then click **Seed Merchant Preset** to populate a complete Dialogue, Choices, Gold, Inventory, and Flash sequence.
 5. Switch to the **3. Live Step Debugger** tab and click **Start Event** or **Step 1 Command** to run the encounter inside EditMode using the inline dialogue sandbox.
-6. To trigger the event in a scene, add `CommonEventTrigger` (or **GameObject > CommonEventsEngine > Create Common Event Trigger**), assign the `CommonEventAsset`, and either enable `triggerOnColliderEnter`, enable `triggerOnStart`, or bind a uGUI `Button.onClick()` to `CommonEventTrigger.Trigger()`.
+6. To trigger the event in a scene, add `CommonEventTrigger` (or **GameObject > EventScript > Create Common Event Trigger**), assign the `CommonEventAsset`, and either enable `triggerOnColliderEnter`, enable `triggerOnStart`, or bind a uGUI `Button.onClick()` to `CommonEventTrigger.Trigger()`.
 7. Add `CommonEventSceneBinding` to scene objects (such as `"Player"`, `"BossDoor"`, or `"TownMarker"`) so `SetObjectActiveCommand`, `TeleportObjectCommand`, and `SpawnPrefabCommand` can reference them by key without asset-to-scene links.
 
 ## Core concepts
@@ -93,7 +93,7 @@ Decorate any serializable subclass of `EventCommandBase` with `[EventCommand("Ca
 
 ```csharp
 using System;
-using CommonEventsEngine.Core;
+using Haru.EventScript.Core;
 
 [Serializable]
 [EventCommand("Quest/Complete Objective", "Marks a quest objective switch ON and emits a signal.")]
@@ -118,9 +118,9 @@ Wire gameplay systems to `CommonEventDirector` (or directly to `CommonEventRunne
 
 ```csharp
 using System.Collections.Generic;
-using CommonEventsEngine.Components;
-using CommonEventsEngine.Core;
-using CommonEventsEngine.Data;
+using Haru.EventScript.Components;
+using Haru.EventScript.Core;
+using Haru.EventScript.Data;
 using UnityEngine;
 
 public sealed class CutsceneBridge : MonoBehaviour
@@ -167,7 +167,7 @@ Implement `IEventDialogueHandler` on a `MonoBehaviour` and assign it to `Dialogu
 ```csharp
 using System;
 using System.Collections.Generic;
-using CommonEventsEngine.Core;
+using Haru.EventScript.Core;
 using UnityEngine;
 
 public sealed class CustomDialogueAdapter : MonoBehaviour, IEventDialogueHandler
@@ -194,22 +194,22 @@ public sealed class CustomDialogueAdapter : MonoBehaviour, IEventDialogueHandler
 
 | Type | Namespace | Purpose | Built-in implementation |
 | :--- | :--- | :--- | :--- |
-| `EventCommandBase` | `CommonEventsEngine.Core` | Base class for `[SerializeReference]` commands discovered by `TypeCache` via `[EventCommand]` | 29 built-in commands in `CommonEventsEngine.Commands` |
-| `IEventDialogueHandler` | `CommonEventsEngine.Core` | Displays dialogue lines and selectable choice prompts | `BuiltInDialogueBox` (`CommonEventsEngine.Presentation`) |
-| `IScreenTransitionHandler` | `CommonEventsEngine.Core` | Drives screen fades, color flashes, and camera shake | `BuiltInScreenFader` (`CommonEventsEngine.Presentation`) |
-| `IEventAudioHandler` | `CommonEventsEngine.Core` | Plays one-shot SFX and looping BGM | `BuiltInEventAudio` (`CommonEventsEngine.Presentation`) |
-| `IEventInventoryStore` | `CommonEventsEngine.Core` | Stores Gold balance and item counts checked by conditions and commands | `WorldStateStore` (`CommonEventsEngine.State`) |
-| `IEventExecutionContext` | `CommonEventsEngine.Core` | Per-command runtime context exposing state, handlers, local variables, signals, and control-flow requests | Internal `FrameContext` inside `CommonEventRunner` |
-| `CommonEventRunner` | `CommonEventsEngine.Engine` | Pure C# tick-driven runner usable directly in headless simulations or EditMode tests | `CommonEventRunner` (hosted in scenes by `CommonEventDirector`) |
-| `CommonEventAsset` | `CommonEventsEngine.Data` | ScriptableObject holding trigger mode, conditions, `[SerializeReference]` command list, indentation, and structural validation | `CommonEventAsset` |
-| `WorldStateDatabase` | `CommonEventsEngine.Data` | ScriptableObject catalog of initial Switches, Variables, starting Gold, and starting Inventory items | `WorldStateDatabase` |
-| `SceneBindingRegistry` | `CommonEventsEngine.State` | Maps string keys to live scene `GameObject` instances | `SceneBindingRegistry` (populated by `CommonEventSceneBinding`) |
+| `EventCommandBase` | `Haru.EventScript.Core` | Base class for `[SerializeReference]` commands discovered by `TypeCache` via `[EventCommand]` | 29 built-in commands in `Haru.EventScript.Commands` |
+| `IEventDialogueHandler` | `Haru.EventScript.Core` | Displays dialogue lines and selectable choice prompts | `BuiltInDialogueBox` (`Haru.EventScript.Presentation`) |
+| `IScreenTransitionHandler` | `Haru.EventScript.Core` | Drives screen fades, color flashes, and camera shake | `BuiltInScreenFader` (`Haru.EventScript.Presentation`) |
+| `IEventAudioHandler` | `Haru.EventScript.Core` | Plays one-shot SFX and looping BGM | `BuiltInEventAudio` (`Haru.EventScript.Presentation`) |
+| `IEventInventoryStore` | `Haru.EventScript.Core` | Stores Gold balance and item counts checked by conditions and commands | `WorldStateStore` (`Haru.EventScript.State`) |
+| `IEventExecutionContext` | `Haru.EventScript.Core` | Per-command runtime context exposing state, handlers, local variables, signals, and control-flow requests | Internal `FrameContext` inside `CommonEventRunner` |
+| `CommonEventRunner` | `Haru.EventScript.Engine` | Pure C# tick-driven runner usable directly in headless simulations or EditMode tests | `CommonEventRunner` (hosted in scenes by `CommonEventDirector`) |
+| `CommonEventAsset` | `Haru.EventScript.Data` | ScriptableObject holding trigger mode, conditions, `[SerializeReference]` command list, indentation, and structural validation | `CommonEventAsset` |
+| `WorldStateDatabase` | `Haru.EventScript.Data` | ScriptableObject catalog of initial Switches, Variables, starting Gold, and starting Inventory items | `WorldStateDatabase` |
+| `SceneBindingRegistry` | `Haru.EventScript.State` | Maps string keys to live scene `GameObject` instances | `SceneBindingRegistry` (populated by `CommonEventSceneBinding`) |
 
 ## Included samples
 
 Import **Custom Event Command Sample** (`Samples~/CustomCommands`) from the Package Manager **Samples** tab:
 
-- `SampleHealPartyCommand`: custom `EventCommandBase` in `CommonEventsEngine.Samples` decorated with `[EventCommand("RPG/Heal Party", ...)]` that reads `PartyHP` and `PartyMaxHP` variables, clamps healed HP to `PartyMaxHP`, and emits the `"party_healed"` signal with the new HP value.
+- `SampleHealPartyCommand`: custom `EventCommandBase` in `Haru.EventScript.Samples` decorated with `[EventCommand("RPG/Heal Party", ...)]` that reads `PartyHP` and `PartyMaxHP` variables, clamps healed HP to `PartyMaxHP`, and emits the `"party_healed"` signal with the new HP value.
 
 ## Testing
 

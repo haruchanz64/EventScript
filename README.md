@@ -1,4 +1,4 @@
-# Haru.EventScript
+# EventScript
 
 RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inventory/Gold ledger, and tick-driven command scripting framework for Unity. It brings RPG Maker's top-to-bottom indented event scripting workflow to Unity with a deterministic state-machine runner, swappable uGUI presentation components, and a UI Toolkit Event Workbench with live step debugging.
 
@@ -24,7 +24,7 @@ RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inve
   - `BuiltInEventAudio` (`IEventAudioHandler`) manages SFX one-shots and looping BGM through auto-created or assigned `AudioSource` components.
 - **UI Toolkit Event Workbench and scene setup menus:**
   - Open **Tools > EventScript > Event Workbench** for an indented command editor, structural block linter, live WorldState/Inventory inspector, step-by-step debugger with an inline dialogue sandbox, and signal/binding monitor.
-  - Create scene rigs in one click under **GameObject > Haru.EventScript** (`Create Full CommonEvents Rig`, `Create Dialogue Box Canvas`, `Create Screen Fader Canvas`, `Create Common Event Trigger`).
+  - Create scene rigs in one click under **GameObject > EventScript** (`Create Full CommonEvents Rig`, `Create Dialogue Box Canvas`, `Create Screen Fader Canvas`, `Create Common Event Trigger`).
 
 ## Requirements
 
@@ -40,7 +40,7 @@ RPG Maker-inspired Common Events, global Switches/Variables, Self-Switches, Inve
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/Haru.EventScript.git
+https://github.com/haruchanz64/EventScript.git
 ```
 
 ### Local package
@@ -50,7 +50,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.eventscript": "file:../Plugins/Haru.EventScript"
+    "com.haruchanz64.eventscript": "file:../Plugins/EventScript"
   }
 }
 ```
@@ -93,7 +93,7 @@ Decorate any serializable subclass of `EventCommandBase` with `[EventCommand("Ca
 
 ```csharp
 using System;
-using Haru.EventScript.Core;
+using EventScript.Core;
 
 [Serializable]
 [EventCommand("Quest/Complete Objective", "Marks a quest objective switch ON and emits a signal.")]
@@ -118,9 +118,9 @@ Wire gameplay systems to `CommonEventDirector` (or directly to `CommonEventRunne
 
 ```csharp
 using System.Collections.Generic;
-using Haru.EventScript.Components;
-using Haru.EventScript.Core;
-using Haru.EventScript.Data;
+using EventScript.Components;
+using EventScript.Core;
+using EventScript.Data;
 using UnityEngine;
 
 public sealed class CutsceneBridge : MonoBehaviour
@@ -167,7 +167,7 @@ Implement `IEventDialogueHandler` on a `MonoBehaviour` and assign it to `Dialogu
 ```csharp
 using System;
 using System.Collections.Generic;
-using Haru.EventScript.Core;
+using EventScript.Core;
 using UnityEngine;
 
 public sealed class CustomDialogueAdapter : MonoBehaviour, IEventDialogueHandler
@@ -194,22 +194,22 @@ public sealed class CustomDialogueAdapter : MonoBehaviour, IEventDialogueHandler
 
 | Type | Namespace | Purpose | Built-in implementation |
 | :--- | :--- | :--- | :--- |
-| `EventCommandBase` | `Haru.EventScript.Core` | Base class for `[SerializeReference]` commands discovered by `TypeCache` via `[EventCommand]` | 29 built-in commands in `Haru.EventScript.Commands` |
-| `IEventDialogueHandler` | `Haru.EventScript.Core` | Displays dialogue lines and selectable choice prompts | `BuiltInDialogueBox` (`Haru.EventScript.Presentation`) |
-| `IScreenTransitionHandler` | `Haru.EventScript.Core` | Drives screen fades, color flashes, and camera shake | `BuiltInScreenFader` (`Haru.EventScript.Presentation`) |
-| `IEventAudioHandler` | `Haru.EventScript.Core` | Plays one-shot SFX and looping BGM | `BuiltInEventAudio` (`Haru.EventScript.Presentation`) |
-| `IEventInventoryStore` | `Haru.EventScript.Core` | Stores Gold balance and item counts checked by conditions and commands | `WorldStateStore` (`Haru.EventScript.State`) |
-| `IEventExecutionContext` | `Haru.EventScript.Core` | Per-command runtime context exposing state, handlers, local variables, signals, and control-flow requests | Internal `FrameContext` inside `CommonEventRunner` |
-| `CommonEventRunner` | `Haru.EventScript.Engine` | Pure C# tick-driven runner usable directly in headless simulations or EditMode tests | `CommonEventRunner` (hosted in scenes by `CommonEventDirector`) |
-| `CommonEventAsset` | `Haru.EventScript.Data` | ScriptableObject holding trigger mode, conditions, `[SerializeReference]` command list, indentation, and structural validation | `CommonEventAsset` |
-| `WorldStateDatabase` | `Haru.EventScript.Data` | ScriptableObject catalog of initial Switches, Variables, starting Gold, and starting Inventory items | `WorldStateDatabase` |
-| `SceneBindingRegistry` | `Haru.EventScript.State` | Maps string keys to live scene `GameObject` instances | `SceneBindingRegistry` (populated by `CommonEventSceneBinding`) |
+| `EventCommandBase` | `EventScript.Core` | Base class for `[SerializeReference]` commands discovered by `TypeCache` via `[EventCommand]` | 29 built-in commands in `EventScript.Commands` |
+| `IEventDialogueHandler` | `EventScript.Core` | Displays dialogue lines and selectable choice prompts | `BuiltInDialogueBox` (`EventScript.Presentation`) |
+| `IScreenTransitionHandler` | `EventScript.Core` | Drives screen fades, color flashes, and camera shake | `BuiltInScreenFader` (`EventScript.Presentation`) |
+| `IEventAudioHandler` | `EventScript.Core` | Plays one-shot SFX and looping BGM | `BuiltInEventAudio` (`EventScript.Presentation`) |
+| `IEventInventoryStore` | `EventScript.Core` | Stores Gold balance and item counts checked by conditions and commands | `WorldStateStore` (`EventScript.State`) |
+| `IEventExecutionContext` | `EventScript.Core` | Per-command runtime context exposing state, handlers, local variables, signals, and control-flow requests | Internal `FrameContext` inside `CommonEventRunner` |
+| `CommonEventRunner` | `EventScript.Engine` | Pure C# tick-driven runner usable directly in headless simulations or EditMode tests | `CommonEventRunner` (hosted in scenes by `CommonEventDirector`) |
+| `CommonEventAsset` | `EventScript.Data` | ScriptableObject holding trigger mode, conditions, `[SerializeReference]` command list, indentation, and structural validation | `CommonEventAsset` |
+| `WorldStateDatabase` | `EventScript.Data` | ScriptableObject catalog of initial Switches, Variables, starting Gold, and starting Inventory items | `WorldStateDatabase` |
+| `SceneBindingRegistry` | `EventScript.State` | Maps string keys to live scene `GameObject` instances | `SceneBindingRegistry` (populated by `CommonEventSceneBinding`) |
 
 ## Included samples
 
 Import **Custom Event Command Sample** (`Samples~/CustomCommands`) from the Package Manager **Samples** tab:
 
-- `SampleHealPartyCommand`: custom `EventCommandBase` in `Haru.EventScript.Samples` decorated with `[EventCommand("RPG/Heal Party", ...)]` that reads `PartyHP` and `PartyMaxHP` variables, clamps healed HP to `PartyMaxHP`, and emits the `"party_healed"` signal with the new HP value.
+- `SampleHealPartyCommand`: custom `EventCommandBase` in `EventScript.Samples` decorated with `[EventCommand("RPG/Heal Party", ...)]` that reads `PartyHP` and `PartyMaxHP` variables, clamps healed HP to `PartyMaxHP`, and emits the `"party_healed"` signal with the new HP value.
 
 ## Testing
 

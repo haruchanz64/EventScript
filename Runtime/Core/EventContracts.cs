@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Haru.EventScript.Data;
-using Haru.EventScript.State;
+using EventScript.Data;
+using EventScript.State;
 using UnityEngine;
 
-namespace Haru.EventScript.Core
+namespace EventScript.Core
 {
     /// <summary>
     /// Determines how a <see cref="CommonEventAsset"/> is scheduled by <see cref="Engine.CommonEventRunner"/>.

@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Haru.EventScript.Commands;
-using Haru.EventScript.Core;
+using EventScript.Commands;
+using EventScript.Core;
 using UnityEngine;
 
-namespace Haru.EventScript.Data
+namespace EventScript.Data
 {
     /// <summary>
     /// Describes a structural block error reported by <see cref="CommonEventAsset.ValidateStructure"/>.

@@ -1,10 +1,10 @@
-using Haru.EventScript.Data;
-using Haru.EventScript.Editor.UI;
+using EventScript.Data;
+using EventScript.Editor.UI;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
-namespace Haru.EventScript.Editor.Inspectors
+namespace EventScript.Editor.Inspectors
 {
     /// <summary>
     /// UI Toolkit custom inspector for <see cref="CommonEventAsset"/> that adds quick action buttons

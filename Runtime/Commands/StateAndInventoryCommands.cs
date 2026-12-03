@@ -1,8 +1,8 @@
 using System;
-using Haru.EventScript.Core;
+using EventScript.Core;
 using UnityEngine;
 
-namespace Haru.EventScript.Commands
+namespace EventScript.Commands
 {
     /// <summary>
     /// Mutation applied by <see cref="SetSwitchCommand"/> to a Global Switch.

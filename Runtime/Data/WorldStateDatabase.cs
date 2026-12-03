@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Haru.EventScript.Core;
-using Haru.EventScript.State;
+using EventScript.Core;
+using EventScript.State;
 using UnityEngine;
 
-namespace Haru.EventScript.Data
+namespace EventScript.Data
 {
     /// <summary>
     /// Initial Global Switch entry authored in a <see cref="WorldStateDatabase"/> asset.

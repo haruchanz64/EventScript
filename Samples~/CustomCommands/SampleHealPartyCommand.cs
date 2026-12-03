@@ -1,8 +1,8 @@
 using System;
-using Haru.EventScript.Core;
+using EventScript.Core;
 using UnityEngine;
 
-namespace Haru.EventScript.Samples
+namespace EventScript.Samples
 {
     /// <summary>
     /// Example custom EventCommandBase that automatically appears under "RPG/Heal Party"

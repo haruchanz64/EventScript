@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Haru.EventScript.Commands;
-using Haru.EventScript.Components;
-using Haru.EventScript.Core;
-using Haru.EventScript.Data;
-using Haru.EventScript.Engine;
-using Haru.EventScript.State;
+using EventScript.Commands;
+using EventScript.Components;
+using EventScript.Core;
+using EventScript.Data;
+using EventScript.Engine;
+using EventScript.State;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Haru.EventScript.Editor.UI
+namespace EventScript.Editor.UI
 {
     /// <summary>
     /// UI Toolkit EditorWindow providing an indented RPG Maker-style command editor, live WorldState/Inventory inspector,
@@ -230,7 +230,7 @@ namespace Haru.EventScript.Editor.UI
             titleBox.style.flexShrink = 1;
             titleBox.style.minWidth = 180;
             titleBox.style.marginRight = 8;
-            var title = new Label("Haru.EventScript — Event Workbench");
+            var title = new Label("EventScript — Event Workbench");
             title.AddToClassList("cee-title");
             var sub = new Label("RPG Maker-Style Indented Command Editor | Switches, Variables & Inventory | Live Step Debugger");
             sub.AddToClassList("cee-subtitle");
@@ -544,7 +544,7 @@ namespace Haru.EventScript.Editor.UI
             utilRow.Add(MakeBtn("Copy Save JSON", "cee-btn--accent", () =>
             {
                 EditorGUIUtility.systemCopyBuffer = store.ExportJson(true);
-                Debug.Log("[Haru.EventScript] WorldState JSON snapshot copied to clipboard.");
+                Debug.Log("[EventScript] WorldState JSON snapshot copied to clipboard.");
             }));
             utilRow.Add(MakeBtn("Clear State", "cee-btn--danger", () => { store.Clear(); RebuildBody(); }));
             headerCard.Add(utilRow);

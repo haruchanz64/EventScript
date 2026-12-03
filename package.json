@@ -1,7 +1,7 @@
 {
   "name": "com.haruchanz64.eventscript",
   "version": "1.0.1",
-  "displayName": "Haru EventScript",
+  "displayName": "EventScript",
   "description": "Tick-driven Unity event scripting system with global switches, variables, self-switches, inventory ledger, uGUI dialogue/fader components, and a step debugger.",
   "unity": "6000.0",
   "license": "MIT",
@@ -24,7 +24,7 @@
   },
   "samples": [
     {
-      "displayName": "Haru EventScript",
+      "displayName": "EventScript",
       "description": "Tick-driven Unity event scripting system with global switches, variables, self-switches, inventory ledger, uGUI dialogue/fader components, and a step debugger.",
       "path": "Samples~/CustomCommands"
     }

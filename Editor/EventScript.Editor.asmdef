@@ -1,10 +1,13 @@
 {
-    "name": "Haru.EventScript.Runtime",
-    "rootNamespace": "Haru.EventScript",
+    "name": "EventScript.Editor",
+    "rootNamespace": "EventScript.Editor",
     "references": [
+        "EventScript.Runtime",
         "UnityEngine.UI"
     ],
-    "includePlatforms": [],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

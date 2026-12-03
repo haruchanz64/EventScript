@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Haru.EventScript.Commands;
-using Haru.EventScript.Core;
-using Haru.EventScript.Data;
+using EventScript.Commands;
+using EventScript.Core;
+using EventScript.Data;
 using UnityEngine;
 
-namespace Haru.EventScript.Components
+namespace EventScript.Components
 {
     /// <summary>
     /// Drop-in scene or Canvas trigger component with RPG Maker-style Self-Switches (A/B/C/D).

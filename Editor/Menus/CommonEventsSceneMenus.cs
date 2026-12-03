@@ -1,12 +1,12 @@
-using Haru.EventScript.Components;
-using Haru.EventScript.Presentation;
+using EventScript.Components;
+using EventScript.Presentation;
 using UnityEditor;
 using UnityEngine;
 
-namespace Haru.EventScript.Editor.Menus
+namespace EventScript.Editor.Menus
 {
     /// <summary>
-    /// One-click GameObject menus that instantiate ready-to-edit Haru.EventScript scene rigs,
+    /// One-click GameObject menus that instantiate ready-to-edit EventScript scene rigs,
     /// uGUI Dialogue Boxes, Screen Faders, and Event Triggers.
     /// </summary>
     public static class CommonEventsSceneMenus

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Haru.EventScript.Core;
+using EventScript.Core;
 using UnityEngine;
 
-namespace Haru.EventScript.State
+namespace EventScript.State
 {
     /// <summary>
     /// Serializable key/value pair representing a Global Switch in a <see cref="WorldStateSnapshot"/>.

@@ -1,7 +1,7 @@
-using Haru.EventScript.State;
+using EventScript.State;
 using UnityEngine;
 
-namespace Haru.EventScript.Components
+namespace EventScript.Components
 {
     /// <summary>
     /// Registers this GameObject under a string key in CommonEventDirector.SceneBindings

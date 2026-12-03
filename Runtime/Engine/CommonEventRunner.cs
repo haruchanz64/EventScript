@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Haru.EventScript.Commands;
-using Haru.EventScript.Core;
-using Haru.EventScript.Data;
-using Haru.EventScript.State;
+using EventScript.Commands;
+using EventScript.Core;
+using EventScript.Data;
+using EventScript.State;
 using UnityEngine;
 
-namespace Haru.EventScript.Engine
+namespace EventScript.Engine
 {
     /// <summary>
     /// Immutable-style record of a single signal broadcast stored in <see cref="CommonEventRunner.SignalHistory"/>.
